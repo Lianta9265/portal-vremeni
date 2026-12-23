@@ -25,6 +25,7 @@
     <header class="topbar">
       <button id="home" class="brand" aria-label="На главную" title="На главную"><span class="brand-star" aria-hidden="true">✧</span><span>Портал времени</span></button>
       <div class="top-actions">
+        <button id="rules-top" class="quiet">Правила</button>
         <button id="journal" class="quiet">Журнал <span id="error-count" class="count">0</span></button>
         <button id="sound" class="quiet" aria-pressed="true"><span aria-hidden="true">♫</span> <span id="sound-label">Звук</span></button>
       </div>
@@ -34,10 +35,39 @@
         <div class="cover-artwork"><img class="cover-image" src="cover.jpg" width="1200" height="630" alt="Хрустальные подвески и волшебная палочка на звёздном фоне."></div>
         <h1 class="sr-only cover-heading"><span>Портал <em>времени</em></span><small>Тайна корней СКАК — СКОЧ</small></h1>
         <div class="cover-actions">
+          <button id="rules-cover" class="gold-button">Посмотреть правила <span aria-hidden="true">✧</span></button>
           <button id="start" class="gold-button">Показать механику <span aria-hidden="true">✧</span></button>
           <button id="resume" class="quiet" hidden>Продолжить　→</button>
           <button id="cover-memo" class="quiet" hidden>К итоговой памятке　→</button>
         </div>
+      </section>
+      <section id="rules" class="screen rules" hidden>
+        <div class="rules-arch" aria-hidden="true"><span>✧</span></div>
+        <h1>Тайна корней <span>СКАК — СКОЧ</span></h1>
+        <p class="rules-lead">В начальной форме глагола и в прошедшем времени перед К пишется А, перед Ч пишется О.</p>
+        <div class="rules-columns">
+          <article class="rules-column rules-gold">
+            <h2>СК<span>А</span>К</h2>
+            <p class="rules-meaning">Скакать, двигаться скачками.</p>
+            <dl><div><dt>Начальная форма</dt><dd>проск<span>а</span>кать</dd></div><div><dt>Прошедшее время</dt><dd>проск<span>а</span>кал</dd></div></dl>
+            <div class="rules-arrow" aria-hidden="true">↓</div>
+            <dl><div><dt>Будущее время</dt><dd>проск<span>а</span>чу</dd></div><div><dt>Повелительное наклонение</dt><dd>проск<span>а</span>чи</dd></div></dl>
+            <p class="rules-context">Ориентир: движение верхом на лошади или движение скачками.</p>
+            <p class="rules-example">Я проск<span>а</span>чу галопом вдоль реки.</p>
+          </article>
+          <article class="rules-column rules-mint">
+            <h2>СК<span>О</span>Ч</h2>
+            <p class="rules-meaning">Совершить прыжок, быстро переместиться.</p>
+            <dl><div><dt>Начальная форма</dt><dd>проск<span>о</span>чить</dd></div><div><dt>Прошедшее время</dt><dd>проск<span>о</span>чил</dd></div></dl>
+            <div class="rules-arrow" aria-hidden="true">↓</div>
+            <dl><div><dt>Будущее время</dt><dd>проск<span>о</span>чу</dd></div><div><dt>Повелительное наклонение</dt><dd>проск<span>о</span>чи</dd></div></dl>
+            <p class="rules-context">Ориентир: быстрое перемещение, например в вагон перед закрытием дверей.</p>
+            <p class="rules-example">Я проск<span>о</span>чу в вагон перед закрытием дверей.</p>
+          </article>
+        </div>
+        <div class="rules-algorithm"><p>Определи значение глагола.<br>Восстанови начальную форму или форму прошедшего времени.<br><strong>Сохрани гласную корня!</strong></p></div>
+        <p class="rules-note">Запомни существительное «скачок» и его производные.</p>
+        <div class="rules-actions"><button id="rules-return" class="gold-button">К упражнению</button><button id="rules-home" class="quiet">На главную</button></div>
       </section>
       <section id="game" class="screen game" hidden>
         <div class="game-heading">

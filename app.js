@@ -45,6 +45,7 @@ try {
   }
 } catch {}
 let mode = "cover", locked = false, generation = 0, demoStage = 0, audioContext;
+let rulesOrigin = "cover";
 let feedback = {message:"", tone:""};
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const wait = ms => new Promise(resolve => setTimeout(resolve, reduced ? 10 : ms));
@@ -69,7 +70,7 @@ function task() {
 function screen(name) {
   generation++; locked = false;
   document.querySelectorAll(".flying").forEach(el => el.remove());
-  ["cover","game","finish"].forEach(id => $(id).hidden = id !== name);
+  ["cover","game","finish","rules"].forEach(id => $(id).hidden = id !== name);
   document.body.classList.remove("wand-active");
   $("wand").classList.remove("visible");
   if(name === "game" || name === "cover") requestAnimationFrame(drawArches);
@@ -95,6 +96,26 @@ function openReview() {
   mode = "review"; screen("game"); feedback = {}; persist(); render();
 }
 function resume() { if(saved.review) openReview(); else openMain(); }
+function showRules() {
+  if(!$("rules").hidden) return;
+  rulesOrigin = !$("game").hidden ? "game" : !$("finish").hidden ? "finish" : "cover";
+  screen("rules");
+  $("rules-return").textContent = rulesOrigin === "game" ? "Вернуться к заданию" : "К упражнению";
+  window.scrollTo(0,0);
+}
+function returnFromRules() {
+  if(rulesOrigin === "game") {
+    screen("game");
+    render();
+  } else if(saved.review) {
+    openReview();
+  } else if(saved.started && !saved.finished) {
+    openMain();
+  } else {
+    openDemo();
+  }
+  window.scrollTo(0,0);
+}
 function addText(parent, value) { parent.append(document.createTextNode(value)); }
 function span(className, value, id) {
   const el = document.createElement("span"); el.className = className; el.textContent = value;
@@ -432,6 +453,8 @@ document.addEventListener("pointerdown",event=>{
 roots.forEach(button=>button.addEventListener("click",()=>selectRoot(button)));
 letters.forEach(button=>button.addEventListener("click",()=>selectLetter(button)));
 $("home").onclick=home;$("finish-home").onclick=home;
+$("rules-top").onclick=showRules;$("rules-cover").onclick=showRules;
+$("rules-home").onclick=home;$("rules-return").onclick=returnFromRules;
 $("start").onclick=openDemo;$("resume").onclick=resume;$("cover-memo").onclick=()=>finish(false);
 $("skip-demo").onclick=openMain;$("next").onclick=next;
 $("sound").onclick=()=>{saved.sound=!saved.sound;persist();if(saved.sound)chime("step");};
