@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1a1029">
+  <title>Портал времени · Тайна корней СКАК — СКОЧ</title>
+  <meta name="description" content="Интерактивный тренажёр по русскому языку: восстанови прошедшее время и выбери А или О в корнях СКАЧ — СКОЧ.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Портал времени. Тайна корней СКАК — СКОЧ">
+  <meta property="og:description" content="Хрустальная дуга времени, 52 задания и путешествие за правильной гласной.">
+  <meta property="og:image" content="https://lianta9265.github.io/portal-vremeni/cover.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:url" content="https://lianta9265.github.io/portal-vremeni/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://lianta9265.github.io/portal-vremeni/cover.jpg">
+  <link rel="stylesheet" href="style.css">
+  <script src="tasks.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <div class="shell">
+    <header class="topbar">
+      <button id="home" class="brand" aria-label="На главную" title="На главную"><span class="brand-star" aria-hidden="true">✧</span><span>Портал времени</span></button>
+      <div class="top-actions">
+        <button id="journal" class="quiet">Журнал <span id="error-count" class="count">0</span></button>
+        <button id="sound" class="quiet" aria-pressed="true"><span aria-hidden="true">♫</span> <span id="sound-label">Звук</span></button>
+      </div>
+    </header>
+    <main>
+      <section id="cover" class="screen cover">
+        <div class="cover-artwork"><img class="cover-image" src="cover.jpg" width="1200" height="630" alt="Хрустальные подвески и волшебная палочка на звёздном фоне."></div>
+        <h1 class="sr-only cover-heading"><span>Портал <em>времени</em></span><small>Тайна корней СКАК — СКОЧ</small></h1>
+        <div class="cover-actions">
+          <button id="start" class="gold-button">Показать механику <span aria-hidden="true">✧</span></button>
+          <button id="resume" class="quiet" hidden>Продолжить　→</button>
+          <button id="cover-memo" class="quiet" hidden>К итоговой памятке　→</button>
+        </div>
+      </section>
+      <section id="game" class="screen game" hidden>
+        <div class="game-heading">
+          <div>
+            <div class="eyebrow" id="mode-name">Путешествие во времени</div>
+            <h1 id="game-title">Восстанови прошлое</h1>
+          </div>
+          <div class="progress" aria-label="Прогресс">
+            <span id="progress-label"></span>
+            <div id="progress-track" class="progress-track" role="progressbar" aria-label="Выполненные задания" aria-valuemin="0" aria-valuemax="52" aria-valuenow="0"><div id="progress-fill"></div></div>
+          </div>
+        </div>
+        <div id="arch" class="arch" aria-label="Дуга времени">
+          <canvas id="arch-art" aria-hidden="true"></canvas>
+          <div id="medallion" class="medallion" aria-label="Медальон"><span id="medallion-letter">✧</span></div>
+          <div class="pendant-hanger letter-a"><span class="chain" aria-hidden="true"></span><button class="letter-choice pendant" data-letter="а" aria-label="Буква А"><span>А</span></button></div>
+          <div class="pendant-hanger letter-o"><span class="chain" aria-hidden="true"></span><button class="letter-choice pendant" data-letter="о" aria-label="Буква О"><span>О</span></button></div>
+          <div class="pendant-hanger root-a"><span class="chain" aria-hidden="true"></span><button class="root-choice pendant" data-root="скак" aria-label="Корень СКАК"><span>СКАК</span></button></div>
+          <div class="pendant-hanger root-o"><span class="chain" aria-hidden="true"></span><button class="root-choice pendant" data-root="скоч" aria-label="Корень СКОЧ"><span>СКОЧ</span></button></div>
+        </div>
+        <div class="time-panes">
+          <section class="time-column future">
+            <h2><span aria-hidden="true">◈</span> <span id="future-title">Будущее время</span></h2>
+            <div class="oval" id="future-oval">
+              <p id="future-sentence" class="sentence"></p>
+            </div>
+          </section>
+          <section class="time-column past">
+            <h2><span aria-hidden="true">◈</span> Прошедшее время</h2>
+            <div class="oval" id="past-oval">
+              <p id="past-sentence" class="sentence"></p>
+            </div>
+            <div class="below-oval" id="past-note"></div>
+          </section>
+        </div>
+        <div class="game-bottom">
+          <div id="success" class="success" hidden>✧ Верно! ✧</div>
+          <div id="feedback" class="feedback" role="status" aria-live="polite"></div>
+          <button id="next" class="next-button" hidden>Дальше <span aria-hidden="true">➜</span></button>
+          <button id="skip-demo" class="text-button" hidden>Перейти к заданиям</button>
+        </div>
+      </section>
+      <section id="finish" class="screen finish" hidden>
+        <div class="finish-top"><span aria-hidden="true" class="brand-star">✦</span><h1 id="finish-title">Тайна раскрыта!</h1><p id="finish-summary"></p></div>
+        <div class="memo">
+          <h2>Памятка путешественника во времени</h2>
+          <p>Перед Ч в этих формах могут писаться и А, и О. Определи по смыслу, от какого глагола образована форма, и восстанови его инфинитив или прошедшее время.</p>
+          <div class="memo-lines">
+            <div><strong>проскакал</strong><span>→ проскакать →</span><strong>проск<b>а</b>чу / проск<b>а</b>чи</strong><small>Я проскачу по берегу галопом. Проскачи два круга по ипподрому!</small></div>
+            <div><strong>проскочил</strong><span>→ проскочить →</span><strong>проск<b>о</b>чу / проск<b>о</b>чи</strong><small>Я проскочу мимо кассы на бегу. Проскочи через узкий проход!</small></div>
+          </div>
+          <p>В формах глаголов на <strong>-скакать</strong> перед Ч пишется <strong>А</strong>, в формах на <strong>-скочить</strong> — <strong>О</strong>. Этот приём помогает различать именно эти формы глаголов с чередованием СКАК / СКАЧ и СКОЧ.</p>
+        </div>
+        <div class="finish-actions">
+          <button id="repeat" class="gold-button">Повторить ошибки</button>
+          <button id="again" class="quiet">Начать заново</button>
+          <button id="finish-home" class="quiet">На главную</button>
+        </div>
+      </section>
+    </main>
+    <footer><span>Русский язык · Чередование корней</span><button id="reset" class="text-button">Сбросить прогресс</button></footer>
+  </div>
+  <dialog id="journal-dialog">
+    <div class="dialog-heading"><h2>Журнал ошибок</h2><button id="close-journal" class="quiet" aria-label="Закрыть">✕</button></div>
+    <p id="journal-summary"></p>
+    <ol id="journal-list"></ol>
+    <button id="journal-repeat" class="gold-button">Повторить ошибки</button>
+  </dialog>
+  <dialog id="reset-dialog">
+    <h2>Начать с чистого листа?</h2><p>Сохранённые задания и журнал ошибок будут удалены.</p>
+    <div class="finish-actions"><button id="cancel-reset" class="quiet">Отмена</button><button id="confirm-reset" class="gold-button">Сбросить</button></div>
+  </dialog>
+  <canvas id="effects" aria-hidden="true"></canvas>
+  <div id="wand" aria-hidden="true"><div class="crystal"></div><div class="wand-shaft"></div></div>
+</body>
+</html>
